@@ -11,7 +11,7 @@ export default function Navbar({ onLogoClick }: NavbarProps) {
   const [seasonEmoji, setSeasonEmoji] = useState<string>("");
 
   useEffect(() => {
-    // Set initial season emoji
+    // Set initial season emoji !
     const updateSeasonEmoji = () => {
       const now = new Date();
       const month = now.getMonth() + 1; // 1-12
@@ -59,7 +59,7 @@ export default function Navbar({ onLogoClick }: NavbarProps) {
   }, []);
 
   return (
-    <div className="w-full px-6 py-2.5 bg-white/20 backdrop-blur-xl border-b border-white/10">
+    <div className="w-full px-6 py-2.5 bg-white/45 backdrop-blur-xl border-b border-white/10">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Left side - Logo */}
         <button
@@ -67,11 +67,11 @@ export default function Navbar({ onLogoClick }: NavbarProps) {
           className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer"
         >
           <span className="text-xl">👩🏻</span>
-          <span className="text-sm font-medium text-gray-800">Celeste</span>
+          <span className="text-sm font-medium text-[#685c6e]">Celeste</span>
         </button>
 
         {/* Right side navigation bar : seasonal emoji, date/time and current location*/}
-        <div className="flex items-center gap-3 text-sm text-gray-800">
+        <div className="flex items-center gap-3 text-sm text-[#685c6e]">
           <span className="text-lg">{seasonEmoji}</span>
           <span className="font-mono">{currentTime}</span>
           <span className="text-s text-black-600">Ottawa</span>
