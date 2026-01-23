@@ -1,3 +1,4 @@
+// components/MacOSDesktop.tsx
 "use client";
 
 import { useRef, useState } from "react";
@@ -49,6 +50,7 @@ export default function MacOSDesktop() {
   const [activeWindow, setActiveWindow] = useState<WindowType | null>(null);
 
   const desktopRef = useRef<HTMLDivElement | null>(null);
+  const navbarRef = useRef<HTMLDivElement | null>(null);
 
   const dragRef = useRef({
     isDragging: false,
@@ -70,10 +72,30 @@ export default function MacOSDesktop() {
   const notesIcon = "/img/icons8-notes-48.png";
 
   const folders: Folder[] = [
-    { id: "experience", name: "Experience", img: folderIconExp, glow: "rgba(196, 218, 177, 0.63)" },
-    { id: "projects", name: "Projects", img: folderIconProject, glow: "rgba(224, 150, 188, 0.65)" },
-    { id: "contact", name: "Contact", img: folderIconContact, glow: "rgba(139, 219, 208, 0.58)" },
-    { id: "notes", name: "Notes", img: notesIcon, glow: "rgba(234, 231, 167, 0.58)" },
+    {
+      id: "experience",
+      name: "Experience",
+      img: folderIconExp,
+      glow: "rgba(196, 218, 177, 0.63)",
+    },
+    {
+      id: "projects",
+      name: "Projects",
+      img: folderIconProject,
+      glow: "rgba(224, 150, 188, 0.65)",
+    },
+    {
+      id: "contact",
+      name: "Contact",
+      img: folderIconContact,
+      glow: "rgba(139, 219, 208, 0.58)",
+    },
+    {
+      id: "notes",
+      name: "Notes",
+      img: notesIcon,
+      glow: "rgba(234, 231, 167, 0.58)",
+    },
   ];
 
   const windowContent: Record<WindowType, ReactNode> = {
@@ -105,27 +127,34 @@ export default function MacOSDesktop() {
   };
 
   const maximizeWindow = (windowId: WindowType) => {
-    const el = desktopRef.current;
-    if (!el) return;
+    const desktop = desktopRef.current;
+    if (!desktop) return;
 
-    const rect = el.getBoundingClientRect();
-    const NAVBAR_H = 44;
+    const rect = desktop.getBoundingClientRect();
+    const navbarH = navbarRef.current?.getBoundingClientRect().height ?? 52;
 
     setWindows((prev) =>
       prev.map((w) => {
         if (w.id !== windowId) return w;
 
         if (w.isMaximized) {
-          return { ...w, isMaximized: false, width: 800, height: 450 };
+          // restore (keeps whatever x/y you had initially)
+          return {
+            ...w,
+            isMaximized: false,
+            width: 800,
+            height: 450,
+          };
         }
 
+        // maximize to desktop edges (below navbar)
         return {
           ...w,
           isMaximized: true,
           x: 0,
-          y: NAVBAR_H,
+          y: navbarH,
           width: rect.width,
-          height: rect.height - NAVBAR_H,
+          height: rect.height - navbarH,
         };
       })
     );
@@ -208,6 +237,7 @@ export default function MacOSDesktop() {
           ref={desktopRef}
           className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-lavender-50 via-blush-50 to-blue-50"
         >
+          {/* Stars */}
           <div className="absolute inset-0 opacity-20 pointer-events-none">
             {stars.map((star, i) => (
               <div
@@ -222,7 +252,10 @@ export default function MacOSDesktop() {
             ))}
           </div>
 
-          <Navbar onLogoClick={handleLogoClick} />
+          {/* Navbar (measure height for maximize) */}
+          <div ref={navbarRef}>
+            <Navbar onLogoClick={handleLogoClick} />
+          </div>
 
           <div className="relative pt-6 flex flex-col items-center justify-center min-h-[calc(100vh-220px)] pointer-events-none">
             <h1 className="text-5xl font-bold text-[#685c6e] mb-4 text-center drop-shadow-sm">
@@ -232,9 +265,8 @@ export default function MacOSDesktop() {
               Click on a folder to explore
             </p>
 
-            {/* Folder column*/}
-
-            <div className="absolute left-16 top-25 flex flex-col gap-6 pointer-events-auto">
+            {/* Folder column */}
+            <div className="absolute left-16 top-24 flex flex-col gap-6 pointer-events-auto">
               {folders.map((folder) => (
                 <button
                   key={folder.id}
@@ -259,6 +291,7 @@ export default function MacOSDesktop() {
             </div>
           </div>
 
+          {/* Windows */}
           {windows.map((win) => {
             const folder = folders.find((f) => f.id === win.id);
             const isActive = activeWindow === win.id;
@@ -268,9 +301,9 @@ export default function MacOSDesktop() {
             return (
               <div
                 key={win.id}
-                className={`absolute bg-white rounded-lg overflow-hidden transition-all ${
-                  isActive ? "shadow-2xl z-40" : "shadow-lg z-30"
-                }`}
+                className={`absolute bg-white overflow-hidden transition-all ${
+                  win.isMaximized ? "rounded-none" : "rounded-lg"
+                } ${isActive ? "shadow-2xl z-40" : "shadow-lg z-30"}`}
                 style={{
                   left: win.x,
                   top: win.y,
@@ -281,6 +314,7 @@ export default function MacOSDesktop() {
                 }}
                 onClick={() => setActiveWindow(win.id)}
               >
+                {/* Title bar */}
                 <div
                   className="h-10 bg-gradient-to-b from-gray-100 to-gray-200 border-b border-gray-300 flex items-center px-4 justify-between cursor-move select-none"
                   onMouseDown={(e) => handleMouseDown(e, win.id)}
@@ -327,22 +361,41 @@ export default function MacOSDesktop() {
                     </button>
                   </div>
 
-                  <span className="text-sm font-medium text-gray-700">{folder?.name}</span>
+                  <span className="text-sm font-medium text-gray-700">
+                    {folder?.name}
+                  </span>
                   <div className="w-16" />
                 </div>
 
-                <div className="overflow-y-auto bg-white h-[calc(100%-40px)]">
-                  <div className="p-6 md:p-8">{windowContent[win.id]}</div>
+                {/* ✅ Content area fills window; Notes gets no padding ALWAYS */}
+                <div className="bg-white h-[calc(100%-40px)]">
+                  <div
+                    className={
+                      win.id === "notes" ? "h-full p-0" : "h-full p-6 md:p-8 overflow-y-auto"
+                    }
+                  >
+                    {win.id === "notes" ? (
+                      // NotesApp handles its own scrolling
+                      windowContent[win.id]
+                    ) : (
+                      <div className="h-full overflow-y-auto">{windowContent[win.id]}</div>
+                    )}
+                  </div>
                 </div>
               </div>
             );
           })}
 
+          {/* Dock */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50">
             <div className="bg-white/40 backdrop-blur-md rounded-2xl px-4 py-3 flex gap-3 shadow-2xl border border-white/50">
               {folders.map((folder) => {
-                const isOpen = windows.some((w) => w.id === folder.id && !w.isMinimized);
-                const isMinimized = windows.some((w) => w.id === folder.id && w.isMinimized);
+                const isOpen = windows.some(
+                  (w) => w.id === folder.id && !w.isMinimized
+                );
+                const isMinimized = windows.some(
+                  (w) => w.id === folder.id && w.isMinimized
+                );
 
                 return (
                   <div key={folder.id} className="relative">
@@ -358,7 +411,13 @@ export default function MacOSDesktop() {
                       className="p-2 rounded-xl hover:scale-110 transition-transform bg-white/30 shadow-lg"
                       title={folder.name}
                     >
-                      <Image src={folder.img} alt="" width={32} height={32} draggable={false} />
+                      <Image
+                        src={folder.img}
+                        alt=""
+                        width={32}
+                        height={32}
+                        draggable={false}
+                      />
                     </button>
 
                     {(isOpen || isMinimized) && (

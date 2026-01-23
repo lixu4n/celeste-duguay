@@ -1,8 +1,9 @@
+// components/NotesApp.tsx
 "use client";
 
 import { useMemo, useState } from "react";
 
-type NoteId = "about" | "skills";
+type NoteId = "about" | "skills" | "other";
 
 type Note = {
   id: NoteId;
@@ -14,54 +15,68 @@ type Note = {
 };
 
 export default function NotesApp() {
+  
   const notes = useMemo<Note[]>(
     () => [
       {
-        id: "skills",
-        title: "Skills",
-        preview: "No additional text",
+        id: "about",
+        title: "About Me",
+        preview: "Hi, I'm Celeste",
         dateLabel: "Today",
-        timeLabel: "10:14 PM",
-        body: `## Skills
+        timeLabel: "12:34 PM",
+        body: `## Hi, I'm Celeste
 
-**Frontend**
-- Next.js, React, Tailwind
-- UI polish, animations, accessibility
+I graduated from the University of Ottawa with a Honours BSc. specialized in Computer Science & Minor in Digital Humanities. 
+I enjoy working on platforms, automation, and tools that make complex workflows feel simple and human!
 
-**Engineering**
-- TypeScript/JavaScript
-- APIs, state management, clean code
-
-**Data / Platforms**
-- Python, SQL
-- Automation + tooling
+**I’m especially into:**
+📎 product-minded engineering
+📎 thoughtful details
+📎 building systems that are easy to use and hard to break
 `,
       },
       {
-        id: "about",
-        title: "About Me",
-        preview: "No additional text",
+        id: "skills",
+        title: "Tech Skills",
+        preview: "My tech stack",
         dateLabel: "Today",
-        timeLabel: "10:13 PM",
-        body: `## About Me
+        timeLabel: "2:22 PM",
+        body: `## Skills
 
-Hi, I’m Celeste — I like building calm, beautiful interfaces that make complex things feel simple.
+I'm always learning something new but my current tech stack looks like:
 
-I’m especially into:
-- product-minded engineering
-- clean UI + thoughtful details
-- systems that are easy to use and hard to break
+🚀 Python, Java, SAS , SQL (Postgres)
+💻 React, Next.js, HTML/CSS, TypeScript/JavaScript, Tailwind, Flask
+💡 Kubernetes, Docker, SAS Viya 
+`,
+      },
+
+      {
+        id: "other",
+        title: "Miscs",
+        preview: "Miscellaneous",
+        dateLabel: "Today",
+        timeLabel: "11:11 AM",
+        body: `## Other things I care about
+
+Outside of work I enjoy:
+
+🧠  Playing Chess (Let's play! @pierreiq300 on Chess.com)
+✍️ Crocheting, creating and reading
+💪 Playing volley-ball and going to the gym
 `,
       },
     ],
     []
   );
 
-  const [selectedId, setSelectedId] = useState<NoteId>("skills");
+  const [selectedId, setSelectedId] = useState<NoteId>("about");
   const selected = notes.find((n) => n.id === selectedId)!;
 
   return (
-    <div className="w-full h-[520px] rounded-2xl overflow-hidden border border-black/10 bg-white shadow-sm">
+    // Fill the parent window (no fixed px heights)
+    <div className="w-full h-full overflow-hidden bg-white">
+      {/* Toolbar (non-functional) */}
       <div className="h-12 px-4 flex items-center justify-between border-b border-black/10 bg-white">
         <div className="flex items-center gap-2">
           <ToolbarButton label="List" />
@@ -76,9 +91,13 @@ I’m especially into:
         </div>
       </div>
 
-      <div className="grid grid-cols-[260px_1fr] h-[calc(520px-48px)]">
-        <div className="border-r border-black/10 bg-[#f6f6f7]">
-          <div className="px-4 pt-4 pb-2">
+      {/* Main layout */}
+     <div className="grid grid-cols-[260px_1fr] h-[calc(100%-48px)] min-h-0">
+
+        {/* Sidebar */}
+        <div className="border-r border-black/10 bg-[#f6f6f7] min-h-0 flex flex-col">
+          <div className="px-2 pb-3 overflow-y-auto min-h-0">
+
             <div className="text-xs font-semibold text-black/50 uppercase tracking-wide">
               Pinned
             </div>
@@ -87,6 +106,7 @@ I’m especially into:
           <div className="px-2 pb-3">
             {notes.map((note) => {
               const active = note.id === selectedId;
+
               return (
                 <button
                   key={note.id}
@@ -122,17 +142,20 @@ I’m especially into:
           </div>
         </div>
 
-        <div className="bg-white">
-          <div className="px-6 pt-6 pb-4 border-b border-black/10">
+        {/* Note viewer */}
+        <div className="bg-white min-h-0 flex flex-col">
+            <div className="px-6 pt-6 pb-4 border-b border-black/10 shrink-0">
+            
             <div className="text-sm text-black/40">{selected.dateLabel}</div>
             <div className="mt-1 text-3xl font-bold text-black/90">
               {selected.title}
             </div>
           </div>
 
-          <div className="px-6 py-5 h-[calc(100%-88px)] overflow-y-auto">
+          {/* Remaining height under header */}
+          <div className="px-6 py-5 overflow-y-auto min-h-0 flex-1">
             <MarkdownLike text={selected.body} />
-          </div>
+            </div>
         </div>
       </div>
     </div>
@@ -153,6 +176,12 @@ function ToolbarButton({ label }: { label: string }) {
   );
 }
 
+/**
+ * Tiny markdown-ish renderer (dependency-free):
+ * - ## headings
+ * - **bold**
+ * - bullet lines starting with "- "
+ */
 function MarkdownLike({ text }: { text: string }) {
   const lines = text.trim().split("\n");
 
