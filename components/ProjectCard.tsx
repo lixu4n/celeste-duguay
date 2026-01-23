@@ -12,14 +12,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex justify-between items-start mb-3">
           <h3 className="text-xl font-semibold text-gray-900">{project.title}</h3>
           <span className="text-xs text-gray-500 font-medium whitespace-nowrap ml-2">
-            {project.period}
           </span>
         </div>
         <p className="text-gray-600 mb-4 leading-relaxed">{project.description}</p>
         <ul className="space-y-2 mb-6">
           {project.highlights.map((highlight, index) => (
             <li key={index} className="text-sm text-gray-600 flex items-start leading-relaxed">
-              <span className="text-green-500 mr-2 mt-1">•</span>
               <span>{highlight}</span>
             </li>
           ))}

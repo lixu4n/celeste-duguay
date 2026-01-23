@@ -315,8 +315,9 @@ export default function MacOSDesktop() {
                 onClick={() => setActiveWindow(win.id)}
               >
                 {/* Title bar */}
+                
                 <div
-                  className="h-10 bg-gradient-to-b from-gray-100 to-gray-200 border-b border-gray-300 flex items-center px-4 justify-between cursor-move select-none"
+                 className="h-10 bg-[#F3F4F6] border-b border-black/10 flex items-center px-4 justify-between cursor-move select-none"
                   onMouseDown={(e) => handleMouseDown(e, win.id)}
                 >
                   <div className="flex items-center gap-1">

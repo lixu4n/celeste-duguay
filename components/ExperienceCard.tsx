@@ -25,7 +25,6 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
       <ul className="space-y-2 mt-4">
         {experience.description.map((item, index) => (
           <li key={index} className="text-gray-600 flex items-start leading-relaxed">
-            <span className="text-blue-500 mr-2 mt-1.5">•</span>
             <span>{item}</span>
           </li>
         ))}

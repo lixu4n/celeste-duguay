@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Celeste Duguay | Software Developer & Technical Consultant",
+  title: "Celeste Duguay",
   description: "Portfolio of Celeste Duguay - Software Developer and Technical Consultant specializing in full-stack development, cloud-native deployments, and data-driven automation.",
 };
 

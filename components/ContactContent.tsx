@@ -1,73 +1,79 @@
-import { Mail, Github, Linkedin, MapPin } from 'lucide-react';
+"use client";
+
+import Image from "next/image";
+
+type ContactRow = {
+  name: string;
+  href: string;
+  icon: string; // path in /public (ex: /img/contact/github.png)
+  kind: "Link";
+  dateModified?: string; // optional
+  size?: string; // optional
+};
 
 export default function ContactContent() {
+  const rows: ContactRow[] = [
+    {
+      name: "Github",
+      href: "https://github.com/lixu4n",
+      icon: "/img/icons8-github-51.png",
+      kind: "Link",
+    },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/in/celesteduguay/",
+      icon: "/img/icons8-linkedin-51.png",
+      kind: "Link",
+    },
+    {
+      name: "duguay.celeste@gmail.com",
+      href: "mailto:duguay.celeste@gmail.com",
+      icon: "/img/icons8-mail-25.png",
+      kind: "Link",
+    },
+  ];
+
   return (
-    <div className="space-y-6">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Get In Touch</h2>
-        <p className="text-gray-600">
-          I&apos;m always interested in hearing about new opportunities, collaborations, 
-          or just having a chat about technology and innovation.
-        </p>
+    <div className="w-full h-full bg-white">
+      {/* Table header */}
+      <div className="grid grid-cols-[1fr_160px_120px_100px] px-4 py-2 text-xs text-black/60 border-b border-black/10 bg-white">
+        <div>Name</div>
+        <div>Date Modified</div>
+        <div>Size</div>
+        <div>Kind</div>
       </div>
-      
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="space-y-4">
-          <a 
-            href="mailto:duguay.celeste@gmail.com" 
-            className="flex items-center gap-4 p-4 bg-red-50 rounded-lg hover:bg-red-100 transition-colors group"
+
+      {/* Rows */}
+      <div className="divide-y divide-black/5">
+        {rows.map((row) => (
+          <a
+            key={row.name}
+            href={row.href}
+            target={row.href.startsWith("mailto:") ? undefined : "_blank"}
+            rel={row.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            className="grid grid-cols-[1fr_170px_120px_100px] items-center px-4 py-3 hover:bg-black/[0.03] active:bg-black/[0.05] transition"
           >
-            <div className="p-3 bg-red-500 rounded-lg group-hover:scale-110 transition-transform">
-              <Mail className="w-6 h-6 text-white" />
+            {/* Name cell with icon */}
+            <div className="flex items-center gap-3 min-w-0">
+              <Image
+                src={row.icon}
+                alt=""
+                width={18}
+                height={18}
+                draggable={false}
+              />
+              <span className="truncate text-sm text-black/85">{row.name}</span>
             </div>
-            <div>
-              <p className="font-semibold text-gray-800">Email</p>
-              <p className="text-sm text-gray-600">duguay.celeste@gmail.com</p>
+
+            <div className="text-sm text-black/35">
+              {row.dateModified ?? ""}
             </div>
+
+            <div className="text-sm text-black/35">{row.size ?? ""}</div>
+
+            <div className="text-sm text-black/45">{row.kind}</div>
           </a>
-
-          <a 
-            href="https://github.com" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group"
-          >
-            <div className="p-3 bg-gray-800 rounded-lg group-hover:scale-110 transition-transform">
-              <Github className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <p className="font-semibold text-gray-800">GitHub</p>
-              <p className="text-sm text-gray-600">@celeste</p>
-            </div>
-          </a>
-
-          <a 
-            href="https://linkedin.com/in/celeste" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors group"
-          >
-            <div className="p-3 bg-blue-600 rounded-lg group-hover:scale-110 transition-transform">
-              <Linkedin className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <p className="font-semibold text-gray-800">LinkedIn</p>
-              <p className="text-sm text-gray-600">Celeste Duguay</p>
-            </div>
-          </a>
-
-          <div className="flex items-center gap-4 p-4 bg-green-50 rounded-lg">
-            <div className="p-3 bg-green-500 rounded-lg">
-              <MapPin className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <p className="font-semibold text-gray-800">Location</p>
-              <p className="text-sm text-gray-600">Clarence-Rockland, ON</p>
-            </div>
-          </div>
-        </div>
-
-       
+        ))}
       </div>
     </div>
   );
