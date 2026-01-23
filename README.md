@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+ <p align="center">
+  <img src="docs/icons8-star-00.png" alt="Portfolio Screenshot" width="40" />
+</p>
 
-## Getting Started
 
-First, run the development server:
+</p>
+<h1 align="center">
+  celeste's porfolio website 2026 - v1
+</h1>
+<p align="center">
+  The first iteration of <a href="my portfolio" target="_blank">celeste's portfolio</a> designed as a macOS-inspired desktop experience using Next.js, React, and Tailwind CSS.
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<img width="1306" alt="Homepage Img" src="docs/homepage.png">
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 set-up
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install the dependencies
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```sh
+   npm install or yarn
+   ```
 
-## Learn More
+2. Start the development server
 
-To learn more about Next.js, take a look at the following resources:
+   ```sh
+   npm run dev or yarn dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 build and run for production
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Generate a full static production build
 
-## Deploy on Vercel
+   ```sh
+   npm run build
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Icons: https://icons8.com/icons
