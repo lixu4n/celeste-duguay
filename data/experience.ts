@@ -18,11 +18,11 @@ export const experiences: Experience[] = [
     endDate: "Present",
     type: "Full-time",
     description: [
-      "🚀 Designed and implemented Python CLI tools to automate recurring platform configuration workflows, reducing 30+ manual configuration changes and improving developer productivity ",
-      "🚀 Improved production deployment reliability by building validation checks for Kubernetes-based configurations, reducing post-deployment issues",
-      "🚀 Completed intensive hands-on training in analytics platforms, machine learning, cloud-native deployments and Kubernetes-based administration",
+      "🚀 Designed and implemented Python CLI tools to automate recurring platform configuration workflows",
+      "🚀 Worked on client development and production environments to implement business and technical requirements on SAS's Model Risk Management platform" ,
+      "🚀 Completed 17-week intensive hands-on training in analytics platforms, machine learning, cloud-native deployments and Kubernetes-based administration",
     ],
-    skills: ["Python", "SAS Viya", "Kubernetes", "Cloud-Native Deployments", "Machine Learning"],
+    skills: ["Python", "SAS Viya", "Kubernetes", "SAS Model Risk Management"],
   },
   {
     title: "Information System Analyst",
@@ -32,34 +32,24 @@ export const experiences: Experience[] = [
     endDate: "Apr 2025",
     type: "Contract/It-02",
     description: [
-      "🚀  Built and optimized automated data workflows using VBA and Power Query to improve SLA response and resolution times by 20%",
+      "🚀  Built and optimized automated data workflows using VBA and Power Query to improve Service-Level Analysis (SLA) response and resolution times",
       "🚀  Ensured data quality and SLA compliance by validating service metrics and reporting pipelines against government service standards",
     ],
     skills: ["Power Query", "VBA", "Excel", "Process Automation"],
   },
   {
-    title: "Web Developer",
+    title: "IT Advisor/Web Developer",
     company: "Government of Canada - Vendor Management",
     location: "Ottawa",
-    startDate: "Sept 2024",
+    startDate: "Jan 2024",
     endDate: "Dec 2024",
     type: "Internship",
     description: [
       "🚀  Built and deployed an internal web application to centralized contract and vendor workflows, reducing response latency by 30% for 400+ consultants and improving cross-team collaboration using SharePoint Components",
       "🚀  Defined software architecture and technical requirements in collaboration with cross-functional teams, ensuring modular design and maintainability while aligning with governance and security needs",
-    ],
-    skills: ["SharePoint", "Web Development", "Software Architecture", "Cross-functional Collaboration"],
-  },
-  {
-    title: "Technical Functional Consultant",
-    company: "Government of Canada - Vendor Management",
-    location: "Ottawa",
-    startDate: "Jan 2024",
-    endDate: "Aug 2024",
-    type: "Internship/Part-Time",
-    description: [
       "🚀  Automated cost and usage analysis across departments by building Excel-based reporting tools using VBA, enabling data-driven budget optimization and informed technical decision-making for senior management",
       "🚀  Conducted recurring usability and requirements reviews for internal software tools, producing 100+ data-driven reports using Power Query and IBM Jazz Platform to support system improvements",
+  
     ],
     skills: ["VBA", "Power Query", "Excel", "IBM Jazz Platform", "Data Analysis"],
   },
@@ -77,7 +67,7 @@ export const experiences: Experience[] = [
     skills: ["Web Development", "WCAG Compliance", "Accessibility", "Front-end Development", "JavasScript/TypeScript", "Figma"],
   },
   {
-    title: "Technical Incident Analyst",
+    title: "IT Incident Analyst",
     company: "Government of Canada - Digital Services Branch",
     location: "Ottawa, Hybrid",
     startDate: "May 2022",
